@@ -575,9 +575,10 @@
 /* ── Price history popup ────────────────────────────────────────────── */
 #mce-history-popup {
     position: fixed;
-    top: 120px;
-    left: calc(50% + 340px);
-    z-index: 99998;
+    top: 100px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 100001;
     background: #fdf6e3;
     border: 2px solid #b8860b;
     border-radius: 8px;
@@ -595,6 +596,13 @@
     color: #5a3200;
     cursor: move;
     user-select: none;
+}
+
+#mce-history-popup .mce-title-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 4px;
 }
 
 #mce-history-popup .mce-hist-meta {
