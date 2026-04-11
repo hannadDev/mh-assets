@@ -8,6 +8,7 @@
     border: 2px solid #b8860b;
     border-radius: 8px;
     padding: 18px 22px 14px 22px;
+    width: max-content;
     min-width: 620px;
     max-width: 860px;
     box-shadow: 0 6px 32px rgba(0, 0, 0, 0.38);
@@ -584,6 +585,8 @@
     border-radius: 8px;
     padding: 16px 20px 14px 20px;
     width: 380px;
+    min-width: 380px;
+    max-width: 380px;
     box-shadow: 0 6px 32px rgba(0, 0, 0, 0.38);
     font-family: 'Georgia', serif;
     font-size: 14px;
