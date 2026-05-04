@@ -736,3 +736,136 @@
     text-align: center;
     padding: 18px 0;
 }
+
+/* ── Cost Breakdown popup ───────────────────────────────────────── */
+#mce-breakdown-popup {
+    position: fixed;
+    top: 100px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 100002;
+    background: #fdf6e3;
+    border: 2px solid #b8860b;
+    border-radius: 8px;
+    padding: 16px 20px 14px 20px;
+    width: 420px;
+    min-width: 420px;
+    max-width: 420px;
+    box-shadow: 0 6px 32px rgba(0, 0, 0, 0.38);
+    font-family: 'Georgia', serif;
+    font-size: 14px;
+    color: #2c1a00;
+}
+
+#mce-breakdown-popup h2 {
+    margin: 0;
+    font-size: 1.2em;
+    color: #5a3200;
+    cursor: move;
+    user-select: none;
+}
+
+#mce-breakdown-popup .mce-subtitle {
+    font-size: 0.95em;
+    color: #7a5c2e;
+    margin-bottom: 12px;
+}
+
+#mce-breakdown-popup .mce-section-title {
+    font-size: 0.95em;
+    font-weight: bold;
+    color: #5a3200;
+    margin: 10px 0 6px 0;
+    border-bottom: 1px solid #d4b483;
+    padding-bottom: 2px;
+}
+
+#mce-breakdown-popup .mce-breakdown-list {
+    margin-bottom: 12px;
+}
+
+#mce-breakdown-popup .mce-breakdown-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 6px 10px;
+    margin: 4px 0;
+    background: #fffdf5;
+    border-left: 3px solid #d4b483;
+    border-radius: 3px;
+    font-size: 0.93em;
+}
+
+#mce-breakdown-popup .mce-breakdown-row.mce-breakdown-subtotal {
+    margin-top: 10px;
+    padding-top: 10px;
+    border-top: 2px solid #c8a860;
+    border-left: 3px solid #b8860b;
+    font-weight: bold;
+    background: #fdf0d5;
+}
+
+#mce-breakdown-popup .mce-breakdown-value {
+    font-weight: bold;
+    color: #5a3200;
+}
+
+#mce-breakdown-popup .mce-breakdown-empty {
+    text-align: center;
+    padding: 16px;
+    color: #9a7a50;
+    font-style: italic;
+    font-size: 0.93em;
+    background: #f8f6f0;
+    border-radius: 4px;
+}
+
+#mce-breakdown-popup .mce-breakdown-total {
+    margin-top: 14px;
+    padding: 12px;
+    background: #e8d5a3;
+    border: 2px solid #b8860b;
+    border-radius: 5px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 1.1em;
+    font-weight: bold;
+}
+
+#mce-breakdown-popup .mce-breakdown-total .mce-breakdown-value {
+    color: #8a3200;
+    font-size: 1.15em;
+}
+
+#mce-breakdown-popup .mce-btn-row {
+    display: flex;
+    gap: 8px;
+    justify-content: flex-end;
+    margin-top: 10px;
+}
+
+#mce-breakdown-popup button.mce-btn {
+    padding: 5px 14px;
+    border-radius: 4px;
+    border: 1px solid #b8860b;
+    background: #e8d5a3;
+    color: #3a2200;
+    font-size: 0.93em;
+    cursor: pointer;
+    font-family: 'Georgia', serif;
+}
+
+#mce-breakdown-popup button.mce-btn:hover {
+    background: #d4b870;
+}
+
+#mce-breakdown-popup button.mce-btn-danger {
+    background: #8a2200;
+    color: #fff;
+    border-color: #5a1200;
+}
+
+#mce-breakdown-popup button.mce-btn-danger:hover {
+    background: #5a1200;
+}
