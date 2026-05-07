@@ -869,3 +869,77 @@
 #mce-breakdown-popup button.mce-btn-danger:hover {
     background: #5a1200;
 }
+
+/* ── Grouped Goals Styles ───────────────────────────────────────── */
+.mce-group-header-row {
+    background: #e8d5a3 !important;
+    border-left: 4px solid #b8860b !important;
+    cursor: pointer;
+    user-select: none;
+}
+
+.mce-group-header-row:hover {
+    background: #d4b870 !important;
+}
+
+.mce-group-header-row td {
+    padding: 8px;
+    font-weight: bold;
+}
+
+tr[data-group-detail] {
+    background: #fffdf5 !important;
+    border-left: 4px solid #d4b870 !important;
+}
+
+tr[data-group-detail] td {
+    padding-left: 12px;
+}
+
+/* ── Group Management Popup ───────────────────────────────────────── */
+#mce-group-mgmt-popup {
+    position: fixed;
+    top: 80px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 100003;
+    background: #fdf6e3;
+    border: 2px solid #b8860b;
+    border-radius: 8px;
+    padding: 16px 20px 14px 20px;
+    width: 500px;
+    max-width: 90%;
+    box-shadow: 0 6px 32px rgba(0, 0, 0, 0.38);
+    font-family: 'Georgia', serif;
+    font-size: 14px;
+    color: #2c1a00;
+}
+
+#mce-group-mgmt-popup h2 {
+    margin: 0;
+    font-size: 1.2em;
+    color: #5a3200;
+    cursor: move;
+    user-select: none;
+}
+
+#mce-group-mgmt-popup input[type="text"],
+#mce-group-mgmt-popup textarea {
+    font-family: 'Georgia', serif;
+    font-size: 0.93em;
+    color: #2c1a00;
+}
+
+/* ── Group Detection Overlay ───────────────────────────────────────── */
+#mce-group-detect-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.5);
+    z-index: 100005;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
