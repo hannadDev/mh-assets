@@ -876,6 +876,7 @@
     border-left: 4px solid #b8860b !important;
     cursor: pointer;
     user-select: none;
+    font-weight: bold;
 }
 
 .mce-group-header-row:hover {
@@ -884,7 +885,6 @@
 
 .mce-group-header-row td {
     padding: 8px;
-    font-weight: bold;
 }
 
 tr[data-group-detail] {
@@ -893,7 +893,11 @@ tr[data-group-detail] {
 }
 
 tr[data-group-detail] td {
-    padding-left: 12px;
+    font-size: 0.9em;
+}
+
+tr[data-group-detail]:hover {
+    background: #f8f6f0 !important;
 }
 
 /* ── Group Management Popup ───────────────────────────────────────── */
