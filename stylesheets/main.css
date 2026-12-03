@@ -1,59 +1,273 @@
-.hd-popup {
-  background-color: white;
-  position: fixed;
-  z-index: 9999;
-  left: 18vw;
-  top: 20vh;
-  border: 2px solid #696969;
-  border-radius: 10px;
-  padding: 20px;
-  text-align: center;
-  font-size: 12px;
+:root {
+  /* Curator/Beige Game-Harmonized Theme Defaults */
+  --hd-bg: #fdf6e3;
+  --hd-text: #2c1a00;
+  --hd-border: #b8860b;
+  --hd-shadow: 0 6px 32px rgba(0, 0, 0, 0.25);
+  --hd-font: 'Georgia', serif;
+
+  --hd-table-header-bg: #e8d5a3;
+  --hd-table-header-text: #3a2200;
+  --hd-table-header-border: #c8a860;
+  --hd-table-row-alt: #fdf0d5;
+  --hd-table-border: #ecdfc0;
+  --hd-table-border-outer: #d4b483;
+  --hd-bg-light: #fffdf5;
+
+  --hd-btn-bg: #e8d5a3;
+  --hd-btn-border: #b8860b;
+  --hd-btn-text: #3a2200;
+  --hd-btn-hover-bg: #d4b870;
+
+  --hd-btn-primary-bg: #b8860b;
+  --hd-btn-primary-text: #ffffff;
+  --hd-btn-primary-border: #8a6200;
+  --hd-btn-primary-hover-bg: #8a6200;
+
+  --hd-btn-danger-bg: #8a2200;
+  --hd-btn-danger-text: #ffffff;
+  --hd-btn-danger-border: #5a1200;
+  --hd-btn-danger-hover-bg: #5a1200;
+
+  --hd-profit-bg: #e0f0d5;
+  --hd-profit-border: #a8c890;
+  --hd-profit-text: #2a6a00;
+  --hd-loss-bg: #f0e0d5;
+  --hd-loss-border: #c8a890;
+  --hd-loss-text: #8a2200;
 }
 
+/* MouseHunt Improved Dark mode support integration */
+.mh-dark {
+  --hd-bg: var(--d-bg, #1a1a1a);
+  --hd-text: var(--d-text, #f0f0f0);
+  --hd-border: var(--d-yellow, #d4a017);
+  --hd-shadow: 0 6px 32px rgba(0, 0, 0, 0.6);
+
+  --hd-table-header-bg: var(--d-yellow, #d4a017);
+  --hd-table-header-text: var(--d-black, #111111);
+  --hd-table-header-border: var(--d-border, #444444);
+  --hd-table-row-alt: var(--d-bg-alt, #282828);
+  --hd-table-border: var(--d-border, #3a3a3a);
+  --hd-table-border-outer: var(--d-border, #444444);
+  --hd-bg-light: var(--d-bg, #1a1a1a);
+
+  --hd-btn-bg: var(--d-bg-alt, #282828);
+  --hd-btn-border: var(--d-yellow, #d4a017);
+  --hd-btn-text: var(--d-yellow, #d4a017);
+  --hd-btn-hover-bg: var(--d-yellow, #d4a017);
+
+  --hd-btn-primary-bg: var(--d-yellow, #d4a017);
+  --hd-btn-primary-text: var(--d-black, #111111);
+  --hd-btn-primary-border: var(--d-border, #444444);
+  --hd-btn-primary-hover-bg: #fcd638;
+
+  --hd-btn-danger-bg: #a12d2d;
+  --hd-btn-danger-text: #ffffff;
+  --hd-btn-danger-border: var(--d-border, #444444);
+  --hd-btn-danger-hover-bg: #c93c3c;
+
+  --hd-profit-bg: rgba(42, 106, 0, 0.2);
+  --hd-profit-border: #4a8a2a;
+  --hd-profit-text: #6bc235;
+  --hd-loss-bg: rgba(138, 34, 0, 0.2);
+  --hd-loss-border: #a12d2d;
+  --hd-loss-text: #ff6b6b;
+}
+
+/* ── Global Styles ──────────────────────────────────────────────────── */
+
+.hd-popup, .mce-popup {
+  background-color: var(--hd-bg);
+  color: var(--hd-text);
+  font-family: var(--hd-font);
+  position: fixed;
+  top: 20vh;
+  left: 50%;
+  transform: translateX(-50%);
+  width: max-content;
+  max-width: 90vw;
+  max-height: 75vh;
+  overflow-y: auto;
+  box-sizing: border-box;
+  z-index: 99999;
+  border: 2px solid var(--hd-border);
+  border-radius: 8px;
+  padding: 18px 22px 14px 22px;
+  text-align: center;
+  font-size: 14px;
+  box-shadow: var(--hd-shadow);
+  transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+}
+
+.hd-popup h1,
+.hd-popup h2,
+.hd-popup h3,
+.hd-popup h4,
+.mce-popup h1,
+.mce-popup h2,
+.mce-popup h3,
+.mce-popup h4 {
+  color: var(--hd-text);
+  margin-top: 0;
+  cursor: move;
+  user-select: none;
+}
+
+.hd-popup a, .mce-popup a {
+  color: #2a5a8a;
+  text-decoration: none;
+}
+
+.hd-popup a:hover, .mce-popup a:hover {
+  text-decoration: underline;
+}
+
+.mh-dark .hd-popup a, .mh-dark .mce-popup a {
+  color: var(--d-link, #d4a017);
+}
+
+/* ── Generic Premium Table ──────────────────────────────────────────── */
+
 .hd-table {
-  border-spacing: 1em 6px;
+  width: 100%;
   border-collapse: collapse;
+  font-size: 0.93em;
+  margin-bottom: 10px;
 }
 
 .hd-table .hd-table-footer-tr {
-  background-color: #ebe7da !important;
+  background-color: var(--hd-table-header-bg) !important;
+  font-weight: bold;
 }
 
 .hd-table tr:nth-child(even) {
-  background-color: #f0f0f0;
+  background-color: var(--hd-table-row-alt);
 }
 
 .hd-table .hd-table-heading {
   font-weight: bold;
   text-align: center;
-  background-color: #e9e1c6;
-  padding: 3px;
-  border: 0.5px solid #696969;
+  background-color: var(--hd-table-header-bg);
+  color: var(--hd-table-header-text);
+  padding: 5px 8px;
+  border: 0.5px solid var(--hd-table-header-border);
 }
 
 .hd-table .hd-table-td {
   text-align: center;
-  border: 0.5px solid #696969;
-  padding: 3px;
+  border: 0.5px solid var(--hd-table-border);
+  padding: 4px 8px;
 }
 
 .hd-bold {
   font-weight: bold;
 }
 
-.hd-button {
-  color: black;
+/* ── Unified Premium Buttons ────────────────────────────────────────── */
+
+.hd-button, .mce-btn {
+  color: var(--hd-btn-text);
+  background-color: var(--hd-btn-bg);
+  border: 1px solid var(--hd-btn-border);
+  font-family: var(--hd-font);
+  font-size: 0.93em;
   line-height: 18px;
   cursor: pointer;
-  margin-top: 10px;
-  background-color: #f4e830;
-  box-shadow: 0 -5px 8px -2px #ffae00 inset, 1px 1px 1px #eee;
-  padding: 2px 15px;
-  text-shadow: 0 0 1px #fff;
-  border: 1px solid #000;
+  padding: 4px 14px;
   border-radius: 4px;
+  text-shadow: 0 0 1px rgba(255, 255, 255, 0.4);
+  transition: background 0.15s, border-color 0.15s, color 0.15s;
+  display: inline-block;
+  text-align: center;
+  box-sizing: border-box;
 }
+
+.hd-button:hover, .mce-btn:hover {
+  background: var(--hd-btn-hover-bg);
+  text-decoration: none;
+}
+
+/* Links styled as buttons: beat the generic ".hd-popup a" link colour. */
+.hd-popup a.hd-button,
+.hd-popup a.hd-button:hover,
+.mce-popup a.mce-btn,
+.mce-popup a.mce-btn:hover {
+  color: var(--hd-btn-text);
+  text-decoration: none;
+}
+
+.mh-dark .hd-popup a.hd-button:hover,
+.mh-dark .mce-popup a.mce-btn:hover {
+  color: var(--d-black, #111111);
+}
+
+.hd-button + .hd-button {
+  margin-left: 6px;
+}
+
+/* Small launcher button placed inside the game's own UI (e.g. journal header). */
+.hd-launcher-button {
+  color: var(--hd-btn-text);
+  background-color: var(--hd-btn-bg);
+  border: 1px solid var(--hd-btn-border);
+  font-family: var(--hd-font);
+  font-size: 10px;
+  line-height: 20px;
+  padding: 0 6px;
+  border-radius: 4px;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.hd-launcher-button:hover {
+  background-color: var(--hd-btn-hover-bg);
+  text-decoration: none;
+}
+
+.hd-button:disabled, .mce-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* Generic Button Variants */
+.hd-btn-primary, .mce-btn-primary {
+  background-color: var(--hd-btn-primary-bg) !important;
+  color: var(--hd-btn-primary-text) !important;
+  border-color: var(--hd-btn-primary-border) !important;
+}
+
+.hd-btn-primary:hover, .mce-btn-primary:hover {
+  background-color: var(--hd-btn-primary-hover-bg) !important;
+}
+
+.hd-btn-danger, .mce-btn-danger {
+  background-color: var(--hd-btn-danger-bg) !important;
+  color: var(--hd-btn-danger-text) !important;
+  border-color: var(--hd-btn-danger-border) !important;
+}
+
+.hd-btn-danger:hover, .mce-btn-danger:hover {
+  background-color: var(--hd-btn-danger-hover-bg) !important;
+}
+
+.hd-btn-lock, .mce-btn-lock {
+  background: #555 !important;
+  color: #fff !important;
+  border-color: #333 !important;
+}
+
+.hd-btn-lock:hover, .mce-btn-lock:hover {
+  background: #333 !important;
+}
+
+.hd-btn-refresh, .mce-btn-refresh {
+  padding: 2px 8px !important;
+  font-size: 0.88em !important;
+  line-height: inherit !important;
+}
+
+/* ── Margins & Padding Utilities ────────────────────────────────────── */
 
 .hd-m-2 {
   margin: 2px;
@@ -67,44 +281,4 @@
 .hd-mx-2 {
   margin-left: 2px;
   margin-right: 2px;
-}
-
-/* MouseHunt Improved Dark mode support */
-.mh-dark .hd-popup {
-  background-color: var(--d-bg);
-  border-color: var(--d-border);
-}
-
-.mh-dark .hd-popup h1,
-.mh-dark .hd-popup h2,
-.mh-dark .hd-popup h3,
-.mh-dark .hd-popup h4 {
-  color: var(--d-text);
-}
-
-.mh-dark .hd-popup a {
-  color: var(--d-link);
-}
-
-.mh-dark a.hd-button,
-.mh-dark .hd-button {
-  color: var(--d-black);
-}
-
-.mh-dark .hd-table .hd-table-heading {
-  color: var(--d-text-dark);
-  background-color: var(--d-yellow);
-  border-color: var(--d-border);
-}
-
-.mh-dark .hd-table tr:nth-child(even) {
-  background-color: var(--d-bg-alt);
-}
-
-.mh-dark .hd-table .hd-table-td {
-  border-color: var(--d-border);
-}
-
-.hd-table .hd-table-footer-tr {
-  background-color: var(--d-yellow) !important;
 }
